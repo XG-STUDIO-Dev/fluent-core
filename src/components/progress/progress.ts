@@ -3,6 +3,7 @@
 import { h } from '../../core/dom';
 
 export interface FProgressOptions {
+  motion?: boolean;
   /** 0 ~ max */
   value?: number;
   max?: number;
@@ -48,6 +49,7 @@ export function FProgress(initial: FProgressOptions = {}): FProgressHandle {
 
   const apply = (patch: Partial<FProgressOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     element.dataset.thickness = state.thickness;
     element.dataset.indeterminate = state.indeterminate ? 'true' : 'false';

@@ -6,6 +6,7 @@ import { createDismiss } from '../../core/dismiss';
 export type FPopoverPlacement = 'top' | 'bottom' | 'start' | 'end';
 
 export interface FPopoverOptions {
+  motion?: boolean;
   open?: boolean;
   anchor: Node | null;
   content?: Node | Node[] | null;
@@ -48,6 +49,7 @@ export function FPopover(initial: FPopoverOptions): FPopoverHandle {
 
   const apply = (patch: Partial<FPopoverOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     element.dataset.open = state.open ? 'true' : 'false';
     element.dataset.placement = state.placement;

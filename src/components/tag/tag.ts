@@ -6,6 +6,7 @@ import { glyph, icon } from '../../core/icon';
 export type FTagAppearance = 'secondary' | 'primary' | 'outline';
 
 export interface FTagOptions {
+  motion?: boolean;
   text: string;
   appearance?: FTagAppearance;
   dismissible?: boolean;
@@ -48,6 +49,7 @@ export function FTag(initial: FTagOptions): FTagHandle {
 
   const apply = (patch: Partial<FTagOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     element.dataset.appearance = state.appearance;
     element.dataset.dismissible = state.dismissible ? 'true' : 'false';

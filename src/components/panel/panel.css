@@ -30,7 +30,7 @@
   flex-direction: column;
   box-sizing: border-box;
   background-color: var(--colorNeutralBackground1);
-  border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
   border-radius: var(--borderRadiusXLarge);
   box-shadow: var(--shadow64);
   overflow: hidden;

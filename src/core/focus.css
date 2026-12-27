@@ -4,6 +4,7 @@
 :where(.fc-control, .fc-focusable):focus-visible {
   outline: 2px solid var(--colorStrokeFocus2);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--colorStrokeFocus1);
 }
 
 :where(.fc-control, .fc-focusable):focus:not(:focus-visible) {

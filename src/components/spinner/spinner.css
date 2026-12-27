@@ -151,3 +151,15 @@
     content: none;
   }
 }
+
+/* 关闭动效时保留一个完整、安静的环，避免停在半截尾巴上。 */
+.fc-spinner[data-fc-motion='off'] .fc-spinner__tail {
+  mask-image: none;
+  -webkit-mask-image: none;
+  background-image: conic-gradient(transparent 120deg, currentColor 360deg);
+}
+
+.fc-spinner[data-fc-motion='off'] .fc-spinner__tail::before,
+.fc-spinner[data-fc-motion='off'] .fc-spinner__tail::after {
+  content: none;
+}

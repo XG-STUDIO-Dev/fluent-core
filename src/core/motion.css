@@ -21,6 +21,36 @@
   --fc-motionPaneCurve: cubic-bezier(0.1, 0.9, 0.2, 1);
 }
 
+/*
+ * 动效开关：
+ * - 组件 options 里的 motion: false 会写入 data-fc-motion="off"
+ * - 也可以把 data-fc-motion="off" 放在任意控件根节点或祖先节点上
+ * - .fc-motion-off 是给静态 HTML 使用的等价写法
+ *
+ * 选择器覆盖 transition 和 animation，包含通过 ::before / ::after
+ * 创建的视觉层；不需要组件知道自己有哪些具体动效。
+ */
+:where(
+  [data-fc-motion='off'],
+  [data-fc-motion='off'] *,
+  .fc-motion-off,
+  .fc-motion-off *
+),
+:where(
+  [data-fc-motion='off']::before,
+  [data-fc-motion='off']::after,
+  [data-fc-motion='off'] *::before,
+  [data-fc-motion='off'] *::after,
+  .fc-motion-off::before,
+  .fc-motion-off::after,
+  .fc-motion-off *::before,
+  .fc-motion-off *::after
+) {
+  animation: none !important;
+  scroll-behavior: auto !important;
+  transition: none !important;
+}
+
 .fc-motion-enter {
   animation: fc-fade-in var(--fc-durationEnter) var(--fc-curveEnter) both;
 }

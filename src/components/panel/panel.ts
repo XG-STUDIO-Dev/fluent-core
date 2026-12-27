@@ -9,6 +9,7 @@ export type FPanelVariant = 'dialog' | 'drawer' | 'sheet';
 export type FPanelSide = 'start' | 'end';
 
 export interface FPanelOptions {
+  motion?: boolean;
   open?: boolean;
   title?: string;
   content?: Node | Node[] | null;
@@ -97,6 +98,7 @@ export function FPanel(initial: FPanelOptions = {}): FPanelHandle {
   const apply = (patch: Partial<FPanelOptions>) => {
     const wasOpen = state.open;
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     element.dataset.open = state.open ? 'true' : 'false';
     element.dataset.variant = state.variant;

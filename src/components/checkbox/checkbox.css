@@ -80,15 +80,15 @@
   stroke-dashoffset: 20;
   opacity: 0;
   transition:
-    stroke-dashoffset 267ms var(--curveDecelerateMid),
-    opacity 0s linear 267ms;
+    stroke-dashoffset var(--fc-motionNormal) var(--curveDecelerateMid),
+    opacity 0s linear var(--fc-motionNormal);
 }
 
 .fc-checkbox[data-checked='true'] .fc-checkbox__mark {
   stroke-dashoffset: 0;
   opacity: 1;
   transition:
-    stroke-dashoffset 267ms var(--curveDecelerateMid),
+    stroke-dashoffset var(--fc-motionNormal) var(--curveDecelerateMid),
     opacity 0s linear 0s;
 }
 
@@ -98,15 +98,15 @@
   stroke-dashoffset: 8;
   opacity: 0;
   transition:
-    stroke-dashoffset 200ms var(--curveDecelerateMid),
-    opacity 0s linear 200ms;
+    stroke-dashoffset var(--fc-motionFast) var(--curveDecelerateMid),
+    opacity 0s linear var(--fc-motionFast);
 }
 
 .fc-checkbox[data-indeterminate='true'] .fc-checkbox__dash {
   stroke-dashoffset: 0;
   opacity: 1;
   transition:
-    stroke-dashoffset 200ms var(--curveDecelerateMid),
+    stroke-dashoffset var(--fc-motionFast) var(--curveDecelerateMid),
     opacity 0s linear 0s;
 }
 

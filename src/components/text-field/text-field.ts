@@ -7,6 +7,7 @@ export type FluentSize = 'small' | 'medium' | 'large';
 export type FTextFieldVariant = 'input' | 'textarea' | 'search';
 
 export interface FTextFieldOptions {
+  motion?: boolean;
   value?: string;
   placeholder?: string;
   variant?: FTextFieldVariant;
@@ -100,6 +101,7 @@ export function FTextField(initial: FTextFieldOptions = {}): FTextFieldHandle {
   const apply = (patch: Partial<FTextFieldOptions>) => {
     const prevVariant = state.variant;
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     if (state.variant !== prevVariant) {
       control.remove();

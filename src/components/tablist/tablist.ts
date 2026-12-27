@@ -12,6 +12,7 @@ export interface FTabOption {
 }
 
 export interface FTablistOptions {
+  motion?: boolean;
   tabs: FTabOption[];
   selected?: string;
   size?: 'small' | 'medium';
@@ -107,6 +108,7 @@ export function FTablist(initial: FTablistOptions): FTablistHandle {
     const previousSelected = state.selected;
     const needsRender = 'tabs' in patch;
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
     if (needsRender) {
       render();
       return;

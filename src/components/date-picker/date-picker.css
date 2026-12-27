@@ -10,7 +10,7 @@
   font-family: var(--fontFamilyBase);
   color: var(--colorNeutralForeground1);
   background-color: var(--colorNeutralBackground1);
-  border-radius: var(--borderRadiusMedium);
+  border-radius: var(--borderRadiusLarge);
 }
 
 .fc-calendar__header {
@@ -235,7 +235,7 @@
   z-index: 600;
   top: calc(100% + var(--spacingVerticalXS));
   left: 0;
-  border-radius: var(--borderRadiusMedium);
+  border-radius: var(--borderRadiusLarge);
   box-shadow: var(--shadow16);
 }
 

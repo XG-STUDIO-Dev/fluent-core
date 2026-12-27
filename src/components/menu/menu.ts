@@ -20,6 +20,7 @@ export interface FMenuItem {
 }
 
 export interface FMenuOptions {
+  motion?: boolean;
   items: FMenuItem[];
   size?: 'small' | 'medium';
   ariaLabel?: string;
@@ -172,6 +173,7 @@ export function FMenu(initial: FMenuOptions): FMenuHandle {
         ? document.activeElement.dataset.id
         : undefined;
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
     element.dataset.size = state.size;
     element.setAttribute('aria-label', fLabel('menu', state.ariaLabel));
 
@@ -310,6 +312,8 @@ export function FContextMenu(initial: FContextMenuOptions): FContextMenuHandle {
 
   const apply = (patch: Partial<FContextMenuOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
+    menu.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     if ('content' in patch) {
       host.replaceChildren();

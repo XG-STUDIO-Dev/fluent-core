@@ -15,6 +15,7 @@ export interface FDropdownOption {
 }
 
 export interface FDropdownOptions {
+  motion?: boolean;
   options: FDropdownOption[];
   value?: string;
   placeholder?: string;
@@ -221,6 +222,7 @@ export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
 
   const apply = (patch: Partial<FDropdownOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
     element.dataset.size = state.size;
     trigger.disabled = !!state.disabled;
     trigger.setAttribute('aria-disabled', state.disabled ? 'true' : 'false');

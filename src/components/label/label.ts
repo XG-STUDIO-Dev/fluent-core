@@ -5,6 +5,7 @@ import { h } from '../../core/dom';
 export type FluentSize = 'small' | 'medium' | 'large';
 
 export interface FLabelOptions {
+  motion?: boolean;
   text?: string;
   htmlFor?: string;
   required?: boolean;
@@ -36,6 +37,7 @@ export function FLabel(initial: FLabelOptions = {}): FLabelHandle {
 
   const apply = (patch: Partial<FLabelOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     textEl.textContent = state.text ?? '';
     requiredEl.textContent = state.required ? '*' : '';

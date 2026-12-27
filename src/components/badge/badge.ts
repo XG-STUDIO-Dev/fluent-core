@@ -5,6 +5,7 @@ import { h } from '../../core/dom';
 export type FBadgeAppearance = 'brand' | 'danger' | 'success' | 'warning' | 'subtle' | 'outline';
 
 export interface FBadgeOptions {
+  motion?: boolean;
   text?: string;
   appearance?: FBadgeAppearance;
   size?: 'small' | 'medium' | 'large';
@@ -28,6 +29,7 @@ export function FBadge(initial: FBadgeOptions = {}): FBadgeHandle {
 
   const apply = (patch: Partial<FBadgeOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
     element.dataset.appearance = state.appearance;
     element.dataset.size = state.size;
     element.dataset.shape = state.shape;
@@ -40,6 +42,7 @@ export function FBadge(initial: FBadgeOptions = {}): FBadgeHandle {
 }
 
 export interface FCounterBadgeOptions {
+  motion?: boolean;
   count?: number;
   max?: number;
   showZero?: boolean;
@@ -66,6 +69,7 @@ export function FCounterBadge(initial: FCounterBadgeOptions = {}): FCounterBadge
 
   const apply = (patch: Partial<FCounterBadgeOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     const visible = state.count > 0 || state.showZero;
     element.hidden = !visible;

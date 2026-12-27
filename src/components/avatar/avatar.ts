@@ -5,6 +5,7 @@ import { h } from '../../core/dom';
 export type FAvatarSize = 'small' | 'medium' | 'large' | 'xlarge';
 
 export interface FAvatarOptions {
+  motion?: boolean;
   name?: string;
   /** 有图就显示图，加载失败自动回落到首字 */
   image?: string | null;
@@ -49,6 +50,7 @@ export function FAvatar(initial: FAvatarOptions = {}): FAvatarHandle {
 
   const apply = (patch: Partial<FAvatarOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     element.dataset.size = state.size;
     element.dataset.shape = state.shape;
@@ -79,15 +81,23 @@ export function FAvatar(initial: FAvatarOptions = {}): FAvatarHandle {
 
 export interface FAvatarGroupHandle {
   element: HTMLElement;
-  update(patch: { ariaLabel?: string }): void;
+  update(patch: Partial<FAvatarGroupOptions>): void;
 }
 
-export function FAvatarGroup(initial: { ariaLabel?: string } = {}): FAvatarGroupHandle {
+export interface FAvatarGroupOptions {
+  motion?: boolean;
+  ariaLabel?: string;
+}
+
+export function FAvatarGroup(initial: FAvatarGroupOptions = {}): FAvatarGroupHandle {
   const element = h('div', 'fc-avatar-group');
   element.setAttribute('role', 'group');
+  let state: FAvatarGroupOptions = { ...initial };
 
-  const apply = (patch: { ariaLabel?: string }) => {
-    if (patch.ariaLabel) element.setAttribute('aria-label', patch.ariaLabel);
+  const apply = (patch: Partial<FAvatarGroupOptions>) => {
+    state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
+    if (state.ariaLabel) element.setAttribute('aria-label', state.ariaLabel);
     else element.removeAttribute('aria-label');
   };
 

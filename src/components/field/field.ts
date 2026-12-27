@@ -6,6 +6,7 @@ import { h } from '../../core/dom';
 export type FluentSize = 'small' | 'medium' | 'large';
 
 export interface FFieldOptions {
+  motion?: boolean;
   label?: string;
   /** 控件节点，直接丢进来 */
   content?: Node | null;
@@ -61,6 +62,7 @@ export function FField(initial: FFieldOptions = {}): FFieldHandle {
 
   const apply = (patch: Partial<FFieldOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     element.dataset.validation = state.validation;
     element.dataset.size = state.size;

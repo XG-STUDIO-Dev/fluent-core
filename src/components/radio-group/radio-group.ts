@@ -10,6 +10,7 @@ export interface FRadioOption {
 }
 
 export interface FRadioGroupOptions {
+  motion?: boolean;
   options: FRadioOption[];
   value?: string;
   name?: string;
@@ -86,6 +87,7 @@ export function FRadioGroup(initial: FRadioGroupOptions): FRadioGroupHandle {
   const apply = (patch: Partial<FRadioGroupOptions>) => {
     const needsRender = 'options' in patch || 'disabled' in patch;
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
     if (needsRender) render();
     else {
       element.dataset.orientation = state.orientation;

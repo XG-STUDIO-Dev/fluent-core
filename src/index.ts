@@ -52,7 +52,13 @@ export type {
 } from './components/badge/badge';
 
 export { FAvatar, FAvatarGroup } from './components/avatar/avatar';
-export type { FAvatarOptions, FAvatarHandle, FAvatarSize, FAvatarGroupHandle } from './components/avatar/avatar';
+export type {
+  FAvatarOptions,
+  FAvatarHandle,
+  FAvatarSize,
+  FAvatarGroupOptions,
+  FAvatarGroupHandle,
+} from './components/avatar/avatar';
 
 export { FTooltip } from './components/tooltip/tooltip';
 export type { FTooltipOptions, FTooltipHandle } from './components/tooltip/tooltip';

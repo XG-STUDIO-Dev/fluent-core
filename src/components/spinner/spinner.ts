@@ -6,6 +6,7 @@ import { fLabel } from '../../core/labels';
 export type FluentSize = 'small' | 'medium' | 'large';
 
 export interface FSpinnerOptions {
+  motion?: boolean;
   size?: FluentSize;
   label?: string;
   ariaLabel?: string;
@@ -35,6 +36,7 @@ export function FSpinner(initial: FSpinnerOptions = {}): FSpinnerHandle {
 
   const apply = (patch: Partial<FSpinnerOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
     element.dataset.size = state.size;
     element.setAttribute('aria-busy', 'true');
     label.textContent = state.label ?? '';

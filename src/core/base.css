@@ -37,10 +37,12 @@
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
   transition:
     color var(--fc-motionFaster) linear,
     background-color var(--fc-motionFaster) linear,
-    border-color var(--fc-motionFaster) linear;
+    border-color var(--fc-motionFaster) linear,
+    transform var(--fc-motionFaster) var(--fc-motionCurve);
 }
 
 .fc-control[data-size='small'] {
@@ -104,6 +106,19 @@
   height: var(--fc-iconMedium);
   color: inherit;
   fill: currentColor;
+}
+
+/* 统一可交互元素的触屏反馈和键盘可见性，避免各控件手感分叉。 */
+:where(.fc-control, .fc-focusable) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(.fc-control, .fc-focusable):focus-visible {
+  z-index: 1;
+}
+
+:where(.fc-control, .fc-focusable):active:not(:disabled):not([aria-disabled='true']) {
+  transform: translateY(1px);
 }
 
 .fc-icon[data-size='small'] {

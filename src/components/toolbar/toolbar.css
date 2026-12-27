@@ -11,7 +11,7 @@
   color: var(--colorNeutralForeground1);
   background-color: var(--colorNeutralBackground2);
   border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
-  border-radius: var(--borderRadiusMedium);
+  border-radius: var(--borderRadiusLarge);
 }
 
 .fc-toolbar[data-appearance='transparent'] {

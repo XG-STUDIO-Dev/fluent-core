@@ -18,6 +18,7 @@ export interface FAccordionItem {
 }
 
 export interface FAccordionOptions {
+  motion?: boolean;
   items: FAccordionItem[];
   size?: FAccordionSize;
   /** 允许同时展开多项，默认 false */
@@ -150,6 +151,7 @@ export function FAccordion(initial: FAccordionOptions): FAccordionHandle {
 
   const apply = (patch: Partial<FAccordionOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
     if ('items' in patch) {
       openIds = state.items.filter((item) => item.expanded && !item.disabled).map((item) => item.id);
       if (canPatch()) sync();

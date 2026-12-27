@@ -24,6 +24,15 @@ btn.addEventListener('click', () => save());
 btn.update({ label: '保存中…', disabled: true });
 ```
 
+所有控件都支持受控的 `motion` 开关。默认保留动效，需要关闭时可在初始化或更新时传 `false`：
+
+```ts
+const btn = FButton({ label: '无动效按钮', motion: false });
+btn.update({ motion: true }); // 随时重新打开
+```
+
+也可以在控件根节点或外层容器上设置 `data-fc-motion="off"`，一次关闭这一棵 DOM 子树的 `transition`、`animation` 和伪元素动效。静态 HTML 可使用等价的 `.fc-motion-off` 类。
+
 按需只拿一个组件，JS 和 CSS 都走子路径；组件 CSS 自带 token/core 依赖，不用另外补：
 
 ```ts

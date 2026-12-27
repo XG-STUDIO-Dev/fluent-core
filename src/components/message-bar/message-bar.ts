@@ -7,6 +7,7 @@ import { fLabel } from '../../core/labels';
 export type FMessageBarIntent = 'info' | 'success' | 'warning' | 'error';
 
 export interface FMessageBarOptions {
+  motion?: boolean;
   title?: string;
   body?: string;
   intent?: FMessageBarIntent;
@@ -61,6 +62,7 @@ export function FMessageBar(initial: FMessageBarOptions = {}): FMessageBarHandle
 
   const apply = (patch: Partial<FMessageBarOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     element.dataset.intent = state.intent;
     const urgent = state.intent === 'error' || state.intent === 'warning';

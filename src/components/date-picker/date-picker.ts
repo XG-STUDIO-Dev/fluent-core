@@ -7,6 +7,7 @@ import { createDismiss } from '../../core/dismiss';
 import { glyph, icon } from '../../core/icon';
 
 export interface FCalendarOptions {
+  motion?: boolean;
   /** 'YYYY-MM-DD' */
   value?: string;
   /** 初始视图月 'YYYY-MM'，不给就从 value 或今天推 */
@@ -167,6 +168,7 @@ export function FCalendar(initial: FCalendarOptions = {}): FCalendarHandle {
   const apply = (patch: Partial<FCalendarOptions>) => {
     const monthPatch = 'month' in patch;
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
     const parsed = parseMonth(state.month) ?? parseMonth(state.value);
     if (monthPatch && parsed) view = parsed;
     render();
@@ -184,6 +186,7 @@ export function FCalendar(initial: FCalendarOptions = {}): FCalendarHandle {
 export type FDatePickerSize = 'small' | 'medium' | 'large';
 
 export interface FDatePickerOptions {
+  motion?: boolean;
   value?: string;
   placeholder?: string;
   size?: FDatePickerSize;
@@ -266,6 +269,7 @@ export function FDatePicker(initial: FDatePickerOptions = {}): FDatePickerHandle
 
   const apply = (patch: Partial<FDatePickerOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     element.dataset.size = state.size;
     trigger.disabled = !!state.disabled;

@@ -6,6 +6,7 @@ import { h } from '../../core/dom';
 export type FluentSize = 'small' | 'medium' | 'large';
 
 export interface FCheckboxOptions {
+  motion?: boolean;
   checked?: boolean;
   indeterminate?: boolean;
   label?: string;
@@ -69,6 +70,7 @@ export function FCheckbox(initial: FCheckboxOptions = {}): FCheckboxHandle {
 
   const apply = (patch: Partial<FCheckboxOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     element.dataset.checked = state.checked ? 'true' : 'false';
     element.dataset.indeterminate = state.indeterminate ? 'true' : 'false';

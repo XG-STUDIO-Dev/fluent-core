@@ -5,6 +5,7 @@ import { h } from '../../core/dom';
 export type FCardAppearance = 'outline' | 'filled' | 'subtle';
 
 export interface FCardOptions {
+  motion?: boolean;
   header?: Node | null;
   content?: Node | Node[] | null;
   footer?: Node | null;
@@ -40,6 +41,7 @@ export function FCard(initial: FCardOptions = {}): FCardHandle {
 
   const apply = (patch: Partial<FCardOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
     element.dataset.appearance = state.appearance;
     element.dataset.interactive = state.interactive ? 'true' : 'false';
     if ('header' in patch) fill(header, patch.header);

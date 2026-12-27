@@ -3,6 +3,7 @@
 import { h } from '../../core/dom';
 
 export interface FCarouselOptions {
+  motion?: boolean;
   items: Node[];
   index?: number;
   ariaLabel?: string;
@@ -174,6 +175,7 @@ export function FCarousel(initial: FCarouselOptions): FCarouselHandle {
   const apply = (patch: Partial<FCarouselOptions>) => {
     const needsRender = 'items' in patch;
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
     if (needsRender) render();
     else sync();
   };

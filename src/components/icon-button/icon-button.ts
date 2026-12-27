@@ -6,6 +6,7 @@ export type FluentSize = 'small' | 'medium' | 'large';
 export type FIconButtonAppearance = 'primary' | 'secondary' | 'subtle' | 'transparent';
 
 export interface FIconButtonOptions {
+  motion?: boolean;
   /** 无障碍名称，必填，会落到 aria-label / title */
   label: string;
   icon?: Node | null;
@@ -44,6 +45,7 @@ export function FIconButton(initial: FIconButtonOptions): FIconButtonHandle {
 
   const apply = (patch: Partial<FIconButtonOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     element.dataset.appearance = state.appearance ?? 'subtle';
     element.dataset.size = state.size ?? 'medium';

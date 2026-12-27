@@ -15,6 +15,7 @@ export type FPersonaPresence =
   | 'none';
 
 export interface FPersonaOptions {
+  motion?: boolean;
   name: string;
   primaryText?: string;
   secondaryText?: string;
@@ -196,6 +197,7 @@ export function FPersona(initial: FPersonaOptions): FPersonaHandle {
 
   const apply = (patch: Partial<FPersonaOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     element.dataset.size = state.size;
     element.dataset.textPosition = state.textPosition;

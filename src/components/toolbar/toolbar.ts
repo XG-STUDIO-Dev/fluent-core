@@ -3,6 +3,7 @@
 import { h } from '../../core/dom';
 
 export interface FToolbarOptions {
+  motion?: boolean;
   items: (Node | 'divider' | 'spacer')[];
   appearance?: 'subtle' | 'transparent';
   ariaLabel?: string;
@@ -24,6 +25,7 @@ export function FToolbar(initial: FToolbarOptions): FToolbarHandle {
 
   const apply = (patch: Partial<FToolbarOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
     element.dataset.appearance = state.appearance;
     if (state.ariaLabel) element.setAttribute('aria-label', state.ariaLabel);
     else element.removeAttribute('aria-label');

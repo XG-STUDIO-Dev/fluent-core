@@ -6,6 +6,7 @@ import { h } from '../../core/dom';
 export type FluentSize = 'small' | 'medium';
 
 export interface FSliderOptions {
+  motion?: boolean;
   value?: number;
   min?: number;
   max?: number;
@@ -54,6 +55,7 @@ export function FSlider(initial: FSliderOptions = {}): FSliderHandle {
 
   const apply = (patch: Partial<FSliderOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     input.min = String(state.min);
     input.max = String(state.max);

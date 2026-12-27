@@ -6,6 +6,7 @@ import { h } from '../../core/dom';
 export type FluentSize = 'small' | 'medium' | 'large';
 
 export interface FSwitchOptions {
+  motion?: boolean;
   checked?: boolean;
   label?: string;
   /** 官方只有 small / medium 两档 */
@@ -59,6 +60,7 @@ export function FSwitch(initial: FSwitchOptions = {}): FSwitchHandle {
 
   const apply = (patch: Partial<FSwitchOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
     const checked = !!state.checked;
 
     element.dataset.checked = checked ? 'true' : 'false';

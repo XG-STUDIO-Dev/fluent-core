@@ -14,7 +14,8 @@
   transition:
     background-color var(--fc-motionFaster) linear,
     border-color var(--fc-motionFaster) linear,
-    color var(--fc-motionFaster) linear;
+    color var(--fc-motionFaster) linear,
+    transform var(--fc-motionFaster) var(--fc-motionCurve);
 }
 
 @media (prefers-reduced-motion: reduce) {

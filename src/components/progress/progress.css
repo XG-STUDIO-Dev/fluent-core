@@ -30,7 +30,7 @@
   width: var(--fc-progressValue, 0%);
   border-radius: inherit;
   background-color: var(--colorCompoundBrandBackground);
-  transition: width 0.3s ease;
+  transition: width var(--fc-motionNormal) var(--fc-motionCurve);
 }
 
 /* 不确定态：WinUI 两条 indicator，宽度 40% / 60%，周期 2s，分段 cubic-bezier(0.4,0,0.6,1) */

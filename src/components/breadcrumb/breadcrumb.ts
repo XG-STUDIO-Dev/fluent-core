@@ -13,6 +13,7 @@ export interface FBreadcrumbItem {
 }
 
 export interface FBreadcrumbOptions {
+  motion?: boolean;
   items: FBreadcrumbItem[];
   ariaLabel?: string;
 }
@@ -36,6 +37,7 @@ export function FBreadcrumb(initial: FBreadcrumbOptions): FBreadcrumbHandle {
 
   const apply = (patch: Partial<FBreadcrumbOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     element.setAttribute('aria-label', fLabel('breadcrumb', state.ariaLabel));
 

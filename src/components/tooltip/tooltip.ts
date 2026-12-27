@@ -3,6 +3,7 @@
 import { h } from '../../core/dom';
 
 export interface FTooltipOptions {
+  motion?: boolean;
   /** 提示文字 */
   text: string;
   /** 被包的内容 */
@@ -47,6 +48,7 @@ export function FTooltip(initial: FTooltipOptions): FTooltipHandle {
 
   const apply = (patch: Partial<FTooltipOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
     element.dataset.placement = state.placement;
     surface.textContent = state.text;
 

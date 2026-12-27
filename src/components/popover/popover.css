@@ -20,8 +20,8 @@
   color: var(--colorNeutralForeground1);
   text-align: start;
   background-color: var(--colorNeutralBackground1);
-  border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
-  border-radius: var(--borderRadiusMedium);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusLarge);
   filter:
     drop-shadow(0 0 2px var(--colorNeutralShadowAmbient))
     drop-shadow(0 8px 16px var(--colorNeutralShadowKey));

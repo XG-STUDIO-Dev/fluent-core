@@ -3,6 +3,7 @@
 import { h } from '../../core/dom';
 
 export interface FInfoLabelOptions {
+  motion?: boolean;
   text: string;
   icon?: Node | null;
   size?: 'small' | 'medium';
@@ -29,6 +30,7 @@ export function FInfoLabel(initial: FInfoLabelOptions): FInfoLabelHandle {
 
   const apply = (patch: Partial<FInfoLabelOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
     element.dataset.size = state.size;
     textEl.textContent = state.text;
 

@@ -3,6 +3,7 @@
 import { h } from '../../core/dom';
 
 export interface FDividerOptions {
+  motion?: boolean;
   orientation?: 'horizontal' | 'vertical';
   /** 视觉轻重：default 走 stroke2，large 走 stroke1 */
   size?: 'default' | 'large';
@@ -19,6 +20,7 @@ export function FDivider(initial: FDividerOptions = {}): FDividerHandle {
   element.setAttribute('role', 'separator');
 
   let state: Required<FDividerOptions> = {
+    motion: true,
     orientation: 'horizontal',
     size: 'default',
     inset: false,
@@ -27,6 +29,7 @@ export function FDivider(initial: FDividerOptions = {}): FDividerHandle {
 
   const apply = (patch: Partial<FDividerOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
     element.dataset.orientation = state.orientation;
     element.dataset.size = state.size;
     element.dataset.inset = state.inset ? 'true' : 'false';

@@ -7,6 +7,7 @@ import { icon } from '../../core/icon';
 export type FluentSize = 'small' | 'medium' | 'large';
 
 export interface FSpinButtonOptions {
+  motion?: boolean;
   value?: number;
   min?: number;
   max?: number;
@@ -92,6 +93,7 @@ export function FSpinButton(initial: FSpinButtonOptions = {}): FSpinButtonHandle
 
   const apply = (patch: Partial<FSpinButtonOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     element.dataset.size = state.size;
     element.dataset.disabled = state.disabled ? 'true' : 'false';

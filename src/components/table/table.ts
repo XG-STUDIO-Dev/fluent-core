@@ -26,6 +26,7 @@ export interface FTableSort {
 }
 
 export interface FTableOptions {
+  motion?: boolean;
   columns: FTableColumn[];
   rows: FTableRow[];
   sort?: FTableSort | null;
@@ -151,6 +152,7 @@ export function FTable(initial: FTableOptions): FTableHandle {
   const apply = (patch: Partial<FTableOptions>) => {
     const needsHead = 'columns' in patch || 'sort' in patch;
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
     table.dataset.size = state.size ?? 'medium';
     table.dataset.striped = state.striped ? 'true' : 'false';
     if (state.ariaLabel) table.setAttribute('aria-label', state.ariaLabel);

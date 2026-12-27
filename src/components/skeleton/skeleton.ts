@@ -5,6 +5,7 @@ import { h } from '../../core/dom';
 export type FSkeletonVariant = 'text' | 'rect' | 'circle';
 
 export interface FSkeletonOptions {
+  motion?: boolean;
   variant?: FSkeletonVariant;
   /** text 的行数 */
   lines?: number;
@@ -37,6 +38,7 @@ export function FSkeleton(initial: FSkeletonOptions = {}): FSkeletonHandle {
 
   const apply = (patch: Partial<FSkeletonOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
     element.dataset.variant = state.variant;
     element.dataset.animated = state.animated ? 'true' : 'false';
 

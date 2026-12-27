@@ -8,6 +8,7 @@ import { fLabel } from '../../core/labels';
 export type FluentSize = 'small' | 'medium' | 'large';
 
 export interface FSearchBoxOptions {
+  motion?: boolean;
   value?: string;
   placeholder?: string;
   size?: FluentSize;
@@ -68,6 +69,7 @@ export function FSearchBox(initial: FSearchBoxOptions = {}): FSearchBoxHandle {
 
   const apply = (patch: Partial<FSearchBoxOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
     element.dataset.size = state.size;
     element.dataset.disabled = state.disabled ? 'true' : 'false';
     control.disabled = !!state.disabled;

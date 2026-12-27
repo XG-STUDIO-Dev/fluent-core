@@ -4,6 +4,7 @@
 import { h } from '../../core/dom';
 
 export interface FColorPickerOptions {
+  motion?: boolean;
   value?: string;
   disabled?: boolean;
   ariaLabel?: string;
@@ -43,6 +44,7 @@ export function FColorPicker(initial: FColorPickerOptions = {}): FColorPickerHan
 
   const apply = (patch: Partial<FColorPickerOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     element.dataset.disabled = state.disabled ? 'true' : 'false';
     control.disabled = !!state.disabled;
@@ -72,6 +74,7 @@ export function FColorPicker(initial: FColorPickerOptions = {}): FColorPickerHan
 }
 
 export interface FSwatchPickerOptions {
+  motion?: boolean;
   colors: string[];
   value?: string;
   size?: 'extra-small' | 'small' | 'medium' | 'large';
@@ -106,6 +109,7 @@ export function FSwatchPicker(initial: FSwatchPickerOptions): FSwatchPickerHandl
 
   const apply = (patch: Partial<FSwatchPickerOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
     element.dataset.size = state.size;
     element.dataset.shape = state.shape;
     element.dataset.spacing = state.spacing;

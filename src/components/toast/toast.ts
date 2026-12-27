@@ -6,6 +6,7 @@ import { fLabel } from '../../core/labels';
 export type FToastIntent = 'info' | 'success' | 'warning' | 'error';
 
 export interface FToastOptions {
+  motion?: boolean;
   title: string;
   text?: string;
   intent?: FToastIntent;
@@ -45,6 +46,7 @@ export function FToast(initial: FToastOptions): FToastHandle {
 
   const apply = (patch: Partial<FToastOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     element.dataset.intent = state.intent;
     const alert = state.intent === 'error';

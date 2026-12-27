@@ -6,6 +6,7 @@ export type FluentSize = 'small' | 'medium' | 'large';
 export type FButtonAppearance = 'primary' | 'secondary' | 'subtle' | 'outline' | 'transparent' | 'toggle';
 
 export interface FButtonOptions {
+  motion?: boolean;
   label?: string;
   appearance?: FButtonAppearance;
   size?: FluentSize;
@@ -65,6 +66,7 @@ export function FButton(initial: FButtonOptions = {}): FButtonHandle {
 
   const apply = (patch: Partial<FButtonOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     element.dataset.appearance = state.appearance;
     element.dataset.size = state.size;

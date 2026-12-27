@@ -4,6 +4,7 @@
 import { h } from '../../core/dom';
 
 export interface FListItemOptions {
+  motion?: boolean;
   primary: string;
   secondary?: string;
   icon?: Node | null;
@@ -26,6 +27,7 @@ export interface FListItemHandle {
 }
 
 export interface FListOptions {
+  motion?: boolean;
   size?: 'small' | 'medium';
   gap?: boolean;
   ariaLabel?: string;
@@ -51,6 +53,7 @@ export function FList(initial: FListOptions = {}): FListHandle {
 
   const apply = (patch: Partial<FListOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
     element.dataset.size = state.size;
     element.dataset.gap = state.gap ? 'true' : 'false';
     element.setAttribute('role', state.role);
@@ -89,6 +92,7 @@ export function FListItem(initial: FListItemOptions): FListItemHandle {
 
   const apply = (patch: Partial<FListItemOptions>) => {
     state = { ...state, ...patch };
+    element.dataset.fcMotion = state.motion === false ? 'off' : 'on';
 
     element.setAttribute('role', state.role);
     element.dataset.selected = state.selected ? 'true' : 'false';
