@@ -16,7 +16,7 @@
   color: var(--colorNeutralForeground1);
   background-color: var(--colorNeutralBackground1);
   border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
-  border-radius: var(--borderRadiusLarge);
+  border-radius: var(--borderRadiusXLarge);
   box-shadow: var(--shadow8);
 }
 

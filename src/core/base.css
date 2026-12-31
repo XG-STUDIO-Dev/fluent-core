@@ -41,8 +41,7 @@
   transition:
     color var(--fc-motionFaster) linear,
     background-color var(--fc-motionFaster) linear,
-    border-color var(--fc-motionFaster) linear,
-    transform var(--fc-motionFaster) var(--fc-motionCurve);
+    border-color var(--fc-motionFaster) linear;
 }
 
 .fc-control[data-size='small'] {
@@ -115,10 +114,6 @@
 
 :where(.fc-control, .fc-focusable):focus-visible {
   z-index: 1;
-}
-
-:where(.fc-control, .fc-focusable):active:not(:disabled):not([aria-disabled='true']) {
-  transform: translateY(1px);
 }
 
 .fc-icon[data-size='small'] {

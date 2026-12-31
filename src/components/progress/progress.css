@@ -125,3 +125,24 @@
     }
   }
 }
+
+/* 关闭动效：不确定态收成一条整宽静默条，不冒充确定进度。 */
+:is(
+    .fc-progress[data-fc-motion='off'],
+    .fc-progress.fc-motion-off,
+    :where([data-fc-motion='off'], .fc-motion-off) .fc-progress
+  )
+  .fc-progress__bar--1 {
+  width: 100%;
+  transform: none;
+  opacity: 0.4;
+}
+
+:is(
+    .fc-progress[data-fc-motion='off'],
+    .fc-progress.fc-motion-off,
+    :where([data-fc-motion='off'], .fc-motion-off) .fc-progress
+  )
+  .fc-progress__bar--2 {
+  display: none !important;
+}
