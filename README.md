@@ -138,6 +138,7 @@ npm run typecheck  # tsc --noEmit
 npm run build      # dist/index.js + dist/components/** + dist/css/** + dist/fluent-core.css
 npm run demo       # 构建 demo/app.js
 node scripts/serve.mjs 8123   # 本地预览 http://127.0.0.1:8123/demo/index.html
+php -S 127.0.0.1:8123 scripts/serve.php   # 同上，PHP 内置服务器版
 ```
 
 ## 目录
@@ -150,6 +151,7 @@ src/
 scripts/
   gen-tokens.mjs   官方 token → tokens.css
   serve.mjs        本地静态服务（演示用）
+  serve.php        本地静态服务（PHP 版）
 demo/            index.html + demo.ts（控件总览）
 ```
 
