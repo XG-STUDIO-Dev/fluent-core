@@ -62,25 +62,26 @@
   animation: fc-progress-ind2 2s infinite;
 }
 
+/* CSS 的 translateX(%) 相对自身宽度：40% 条的 -100%/300% 即轨道 -40%/120%，60% 条的 -150%/166% 即 -90%/99.6%。 */
 @keyframes fc-progress-ind1 {
   0% {
-    transform: translateX(-40%);
+    transform: translateX(-100%);
     animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
   }
   75%,
   100% {
-    transform: translateX(120%);
+    transform: translateX(300%);
   }
 }
 
 @keyframes fc-progress-ind2 {
   0%,
   37.5% {
-    transform: translateX(-90%);
+    transform: translateX(-150%);
     animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
   }
   100% {
-    transform: translateX(99.6%);
+    transform: translateX(166%);
   }
 }
 
