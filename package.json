@@ -1,6 +1,6 @@
 {
   "name": "fluent-core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Fluent 2 的原生 TS 控件层。零依赖，不绑框架。",
